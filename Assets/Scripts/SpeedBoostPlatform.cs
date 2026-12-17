@@ -19,4 +19,10 @@ public class SpeedBoostPlatform : MonoBehaviour
             }
         }
     }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.GetComponent<SpaceshipController>() != null)
+            AudioManager.PlaySpeedBoost();
+    }
 }

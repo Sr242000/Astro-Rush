@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class SlipperyPlatformIce : MonoBehaviour
+public class SlipperyPlatform : MonoBehaviour
 {
     [Header("Slip Settings")]
     [Tooltip("Strength of the slipping force applied to the ship")]
@@ -39,5 +39,22 @@ public class SlipperyPlatformIce : MonoBehaviour
                 rb.AddForce(slipDirection.normalized * slipForce * Time.fixedDeltaTime, ForceMode.Impulse);
             }
         }
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.GetComponent<SpaceshipController>() != null)
+            AudioManager.StartSlippery();
+    }
+
+    private void OnCollisionExit(Collision collision)
+    {
+        if (collision.gameObject.GetComponent<SpaceshipController>() != null)
+            AudioManager.StopSlippery();
+    }
+
+    private void OnDisable()
+    {
+        AudioManager.StopSlippery();   // safety: scene change / platform disabled
     }
 }

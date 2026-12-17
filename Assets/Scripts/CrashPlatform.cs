@@ -4,11 +4,15 @@ public class CrashPlatform : MonoBehaviour
 {
     private void OnCollisionEnter(Collision collision)
     {
-        SpaceshipController ship = collision.gameObject.GetComponent<SpaceshipController>();
-        if (ship != null)
-        {
+        if (collision.gameObject.GetComponent<SpaceshipController>() != null)
             GameManager.Instance.EndGame();
-            // Optionally: add particle or visual effect here
-        }
+        //SpaceshipController ship = collision.gameObject.GetComponent<SpaceshipController>();
+        //if (ship != null)
+        //{
+        //GameManager.Instance.EndGame();
+        //UIManager.Instance.ShowGameOverScreen();
+        //Time.timeScale = 0;
+        //// Optionally: add particle or visual effect here
     }
+    //}
 }
