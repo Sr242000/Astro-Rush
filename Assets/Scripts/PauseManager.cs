@@ -1,38 +1,30 @@
+
 using UnityEngine;
 
 public class PauseManager : MonoBehaviour
 {
+    public GameObject pauseMenu;
+    private bool isPaused = false;
+
     void Update()
     {
-        if (!Input.GetKeyDown(KeyCode.Escape)) return;
-        if (GameManager.Instance == null) return;
-
-        if (GameManager.Instance.CurrentState == GameState.Paused)
+        if (Input.GetKeyDown(KeyCode.Escape))
         {
-            GameManager.Instance.ResumeGame();
+            isPaused = !isPaused;
+            pauseMenu.SetActive(isPaused);
+            Time.timeScale = isPaused ? 0 : 1;
         }
-        else if (GameManager.Instance.CurrentState == GameState.Playing)
-        {
-            GameManager.Instance.PauseGame();
-        }
-    }
-
-    // For UI buttons (e.g. an on-screen pause button)
-    public void PauseGame()
-    {
-        if (GameManager.Instance != null)
-            GameManager.Instance.PauseGame();
     }
 
     public void ResumeGame()
     {
-        if (GameManager.Instance != null)
-            GameManager.Instance.ResumeGame();
+        isPaused = false;
+        pauseMenu.SetActive(false);
+        Time.timeScale = 1;
     }
 
     public void QuitGame()
     {
-        if (GameManager.Instance != null)
-            GameManager.Instance.QuitGame();
+        Application.Quit();
     }
 }
