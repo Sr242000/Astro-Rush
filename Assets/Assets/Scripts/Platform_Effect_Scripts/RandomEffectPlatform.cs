@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class RandomEffectPlatform : MonoBehaviour
 {
-    private enum Effect { SpeedBoost, Crash, SlowDown, Slippery }
+    private enum Effect { SpeedBoost, Crash, SlowDown, Slippery, Normal }
 
     [Header("Random Settings")]
     [Tooltip("Seconds before the hidden effect is picked again")]
@@ -13,6 +13,7 @@ public class RandomEffectPlatform : MonoBehaviour
     public int crashWeight = 30;
     public int slowDownWeight = 25;
     public int slipperyWeight = 25;
+    public int normalWeight = 5; // rare: platform does nothing
 
     [Header("Debug (watch this in Play mode)")]
     [SerializeField] private Effect currentEffect;
@@ -52,7 +53,7 @@ public class RandomEffectPlatform : MonoBehaviour
     {
         timer = 0f;
 
-        int total = speedBoostWeight + crashWeight + slowDownWeight + slipperyWeight;
+        int total = speedBoostWeight + crashWeight + slowDownWeight + slipperyWeight + normalWeight;
         if (total <= 0)
         {
             Debug.LogWarning("RandomEffectPlatform: all weights are 0", this);
@@ -70,8 +71,11 @@ public class RandomEffectPlatform : MonoBehaviour
         roll -= crashWeight;
 
         if (roll < slowDownWeight) { currentEffect = Effect.SlowDown; return; }
+        roll -= slowDownWeight;
 
-        currentEffect = Effect.Slippery;
+        if (roll < slipperyWeight) { currentEffect = Effect.Slippery; return; }
+
+        currentEffect = Effect.Normal;
     }
 
     void OnCollisionEnter(Collision collision)
@@ -94,7 +98,7 @@ public class RandomEffectPlatform : MonoBehaviour
             case Effect.SpeedBoost: ApplyBoost(rb); break;
             case Effect.SlowDown: ApplySlowDown(rb, ship); break;
             case Effect.Slippery: ApplySlippery(rb); break;
-                // Crash happens once, in StartEffect()
+                // Crash happens once, in StartEffect(). Normal does nothing.
         }
     }
 
@@ -154,7 +158,8 @@ public class RandomEffectPlatform : MonoBehaviour
             case Effect.SpeedBoost: return "Speed Boost";
             case Effect.Crash: return "Crash";
             case Effect.SlowDown: return "Slowdown";
-            default: return "Slippery";
+            case Effect.Slippery: return "Slippery";
+            default: return "No Effect";
         }
     }
 
